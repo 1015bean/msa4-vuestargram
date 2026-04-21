@@ -1,0 +1,27 @@
+<script setup>
+
+</script>
+
+<template>
+  <div class="header">
+    <h1>Meerketgram</h1>
+    <div class="header-btn-box">
+      <button type="button" class="btn btn-small btn-gray">Sign In</button>
+      <button type="button" class="btn btn-small btn-white">Sign Up</button>
+    </div>
+  </div>
+  <hr>
+</template>
+
+<style scoped>
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.header-btn-box {
+  display: flex;
+  gap: 10px;
+}
+</style>
