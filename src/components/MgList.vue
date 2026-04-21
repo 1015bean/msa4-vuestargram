@@ -17,9 +17,9 @@ async function getBoardList() {         //사진 데이터를 받아오는(출�
   }
 }
 
-// 라우터 사용 준비
-const router = useRouter();
-function pushShow(id) {
+// 라우터 사용 준비: 라우터의 기능인 push메소드로 url의 뒷부분을 생성(url을 변경)
+const router = useRouter();      // useRouter: 라우터의 여러 기능을 가져오는 함수
+function pushShow(id) {          // router = { push(), replace(), go(), back(), ... }
   router.push(`/show/${id}`);
 }
 </script>

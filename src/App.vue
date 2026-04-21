@@ -9,7 +9,7 @@ import { RouterView } from 'vue-router';
 <template>
   <MgHeader />
   <div class="main">
-    <!-- RouterView: 현재 라우트 컴포넌트를 어디에 렌더링할지 위치로 지정해주는 컴포넌트 -->
+    <!-- RouterView: 라우터 처리 후, 보여주기로 결정된 컴포넌트를 "렌더링할 위치"를 지정 -->
     <RouterView />
   </div>
 </template>

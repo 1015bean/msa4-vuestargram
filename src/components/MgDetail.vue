@@ -1,6 +1,6 @@
 <script setup>
 import axios from 'axios';
-import { onBeforeMount, reactive, ref } from 'vue';
+import { onBeforeMount, ref } from 'vue';
 
 const board = ref({});
 
@@ -18,7 +18,7 @@ onBeforeMount(async () => {
 
 <template>
   <div class="container">
-    <div class="img" style="background-image: url('/dev/osoi.jpg');"></div>
+    <div class="img" :style="{backgroundImage: url('/dev/osoi.jpg')}"></div>
     <span class="author">작성자: 지윤</span>
     <span class="content">내용내용내용</span>
   </div>
