@@ -1,26 +1,16 @@
 <script setup>
-import axios from 'axios';
 import { onBeforeMount, ref } from 'vue';
+import { useBoardDetailStore } from '../stores/useBoardDetailStore';
 
-const board = ref({});
-
-onBeforeMount(async () => {
-  try {
-    const res = await axios.get('/data/board.json');
-    console.log(res);
-    board.value = res.data;
-  } catch(error) {
-    console.log(error);
-  }
-  
-});
+const boardDetailStore = useBoardDetailStore();
+onBeforeMount(boardDetailStore.getBoard);
 </script>
 
 <template>
-  <div class="container">
-    <div class="img" :style="{backgroundImage: url('/dev/osoi.jpg')}"></div>
-    <span class="author">작성자: 지윤</span>
-    <span class="content">내용내용내용</span>
+  <div class="container" v-if="boardDetailStore.board">      <!-- 렌더링 에러 막기 위해 board에 데이터 있을 때만 출력-->
+    <div class="img" :style="{backgroundImage: `url(${boardDetailStore.board.img})`}"></div>
+    <span class="author">작성자: {{ boardDetailStore.board.writer }}</span>
+    <span class="content">{{ boardDetailStore.board.content }}</span>
   </div>
 </template>
 
